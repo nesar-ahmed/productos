@@ -1,0 +1,42 @@
+{
+  "name": "productos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProductOS monorepo",
+  "packageManager": "npm@11.13.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:api:unit": "npm run test:unit --workspace @productos/api",
+    "test:api:integration": "npm run test:integration --workspace @productos/api",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run migration:run --workspace @productos/api",
+    "db:migration:show": "npm run migration:show --workspace @productos/api",
+    "db:seed": "npm run seed --workspace @productos/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean && rm -rf node_modules .turbo"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

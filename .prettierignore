@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+out
+coverage
+playwright-report
+test-results
+.turbo
+package-lock.json
+guide.md
+.env
+.env.example
