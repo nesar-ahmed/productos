@@ -1,0 +1,16 @@
+import 'reflect-metadata';
+import { ConfigService } from '@nestjs/config';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module.js';
+import { configureApplication } from './app.setup.js';
+
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule);
+  configureApplication(app);
+
+  const configService = app.get(ConfigService);
+  const port = Number(configService.get<string>('PORT') ?? 4000);
+  await app.listen(port);
+}
+
+void bootstrap();
