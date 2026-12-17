@@ -10,6 +10,8 @@ import type { LoginDto } from './dto/login.dto.js';
 import type { RegisterDto } from './dto/register.dto.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 
+const fakeTestPassword = 'fake-test-password';
+
 const sampleResult = {
   accessToken: 'access-token',
   user: {
@@ -58,7 +60,7 @@ describe('AuthController (unit)', () => {
       name: 'Test User',
       companyName: 'Test Company',
       email: 'test@example.com',
-      password: 'StrongPass123!',
+      password: fakeTestPassword,
     };
     authService.register.mockResolvedValue(sampleResult);
 
@@ -71,7 +73,7 @@ describe('AuthController (unit)', () => {
   it('delegates login to AuthService', async () => {
     const dto: LoginDto = {
       email: 'test@example.com',
-      password: 'StrongPass123!',
+      password: fakeTestPassword,
     };
     authService.login.mockResolvedValue(sampleResult);
 

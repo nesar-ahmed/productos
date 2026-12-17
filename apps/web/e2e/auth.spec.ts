@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
+const fakeRegistrationPassword = 'fake-e2e-password';
+const fakeAdminPassword = 'fake-admin-password';
+const fakeDemoPassword = 'fake-demo-password';
+
 async function logout(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Account menu' }).click();
   await page.getByRole('menuitem', { name: 'Logout' }).click();
@@ -20,8 +24,8 @@ test('visitor can register a company workspace and see an empty dashboard', asyn
   await page.getByLabel('Full name').fill('Playwright Manufacturer');
   await page.getByLabel('Company name').fill(companyName);
   await page.getByLabel('Work email').fill(uniqueEmail);
-  await page.getByLabel('Password', { exact: true }).fill('StrongPass123!');
-  await page.getByLabel('Confirm password').fill('StrongPass123!');
+  await page.getByLabel('Password', { exact: true }).fill(fakeRegistrationPassword);
+  await page.getByLabel('Confirm password').fill(fakeRegistrationPassword);
   await page.getByRole('button', { name: 'Create account' }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
@@ -50,7 +54,7 @@ test('visitor can register a company workspace and see an empty dashboard', asyn
 test('dashboard is scoped to the signed-in user company', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Work email').fill('admin@productos.local');
-  await page.getByLabel('Password', { exact: true }).fill('Admin123!');
+  await page.getByLabel('Password', { exact: true }).fill(fakeAdminPassword);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
@@ -77,7 +81,7 @@ test('dashboard is scoped to the signed-in user company', async ({ page }) => {
   await logout(page);
 
   await page.getByLabel('Work email').fill('demo@productos.local');
-  await page.getByLabel('Password', { exact: true }).fill('Demo1234!');
+  await page.getByLabel('Password', { exact: true }).fill(fakeDemoPassword);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);

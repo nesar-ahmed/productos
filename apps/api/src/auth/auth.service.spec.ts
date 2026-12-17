@@ -8,6 +8,9 @@ import type { User } from '../users/user.entity.js';
 import type { CreateUserData, UsersService } from '../users/users.service.js';
 import { AuthService } from './auth.service.js';
 
+const fakeTestPassword = 'fake-test-password';
+const wrongTestPassword = 'wrong-test-password';
+
 const testCompany: Company = {
   id: '00000000-0000-4000-8000-000000000010',
   name: 'Test Company',
@@ -60,7 +63,7 @@ describe('AuthService', () => {
       name: 'Test User',
       companyName: 'Test Company',
       email: 'test@example.com',
-      password: 'StrongPass123!',
+      password: fakeTestPassword,
     });
 
     expect(companiesService.create).toHaveBeenCalledWith('Test Company');
@@ -74,7 +77,7 @@ describe('AuthService', () => {
         email: 'test@example.com',
         role: 'admin',
         companyId: testCompany.id,
-        passwordHash: expect.not.stringContaining('StrongPass123!'),
+        passwordHash: expect.not.stringContaining(fakeTestPassword),
       }),
     );
   });
@@ -94,7 +97,7 @@ describe('AuthService', () => {
         name: 'Duplicate',
         companyName: 'Test Company',
         email: 'test@example.com',
-        password: 'StrongPass123!',
+        password: fakeTestPassword,
       }),
     ).rejects.toBeInstanceOf(ConflictException);
     expect(companiesService.create).not.toHaveBeenCalled();
@@ -102,7 +105,7 @@ describe('AuthService', () => {
 
   it('logs in with valid credentials and rejects invalid passwords', async () => {
     const companiesService = makeCompaniesService();
-    const passwordHash = await hashPassword('StrongPass123!');
+    const passwordHash = await hashPassword(fakeTestPassword);
     const user = makeUser({ passwordHash });
     const usersService = {
       findByEmail: vi.fn().mockResolvedValue(user),
@@ -115,7 +118,7 @@ describe('AuthService', () => {
     const service = new AuthService(usersService, companiesService, jwtService);
 
     await expect(
-      service.login({ email: 'test@example.com', password: 'StrongPass123!' }),
+      service.login({ email: 'test@example.com', password: fakeTestPassword }),
     ).resolves.toMatchObject({ accessToken: 'signed-token' });
 
     expect(jwtService.signAsync).toHaveBeenCalledWith(
@@ -123,7 +126,7 @@ describe('AuthService', () => {
     );
 
     await expect(
-      service.login({ email: 'test@example.com', password: 'WrongPass123!' }),
+      service.login({ email: 'test@example.com', password: wrongTestPassword }),
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 

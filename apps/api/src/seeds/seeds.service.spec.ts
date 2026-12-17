@@ -91,7 +91,7 @@ describe('SeedsService', () => {
         email: 'admin@productos.local',
         role: 'admin',
         companyId: 'company-northline-studio',
-        passwordHash: expect.not.stringContaining('Admin123!'),
+        passwordHash: expect.not.stringContaining('fake-admin-password'),
       }),
     );
     expect(usersService.create).toHaveBeenCalledWith(

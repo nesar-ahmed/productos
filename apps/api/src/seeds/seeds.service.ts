@@ -72,14 +72,14 @@ export class SeedsService {
       {
         name: this.configService.get<string>('SEED_ADMIN_NAME') ?? 'ProductOS Admin',
         email: this.configService.get<string>('SEED_ADMIN_EMAIL') ?? 'admin@productos.local',
-        password: this.configService.get<string>('SEED_ADMIN_PASSWORD') ?? 'Admin123!',
+        password: this.configService.get<string>('SEED_ADMIN_PASSWORD') || 'fake-admin-password',
         role: 'admin',
         companySlug: 'northline-studio',
       },
       {
         name: this.configService.get<string>('SEED_DEMO_NAME') ?? 'Demo Manufacturer',
         email: this.configService.get<string>('SEED_DEMO_EMAIL') ?? 'demo@productos.local',
-        password: this.configService.get<string>('SEED_DEMO_PASSWORD') ?? 'Demo1234!',
+        password: this.configService.get<string>('SEED_DEMO_PASSWORD') || 'fake-demo-password',
         role: 'member',
         companySlug: 'atelier-verde',
       },

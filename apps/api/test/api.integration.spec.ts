@@ -140,7 +140,7 @@ describe('ProductOS API integration', () => {
     const suffix = randomUUID().slice(0, 8);
     const companyName = `Integration ${label} ${suffix}`;
     const email = `integration-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${suffix}@example.com`;
-    const password = 'StrongPass123!';
+    const password = 'fake-integration-password';
     const payload = {
       name: `Integration ${label} User`,
       companyName,
@@ -225,11 +225,12 @@ describe('ProductOS API integration', () => {
     expect(login.body.user.id).toBe(authBody.user.id);
     expect(login.body.accessToken).toBeTruthy();
 
+    const invalidPassword = `${registration.password}-wrong`;
     const invalidLogin = await api<ErrorResponseBody>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({
         email: registration.email,
-        password: 'WrongPass123!',
+        password: invalidPassword,
       }),
     });
     expect(invalidLogin.status).toBe(401);
